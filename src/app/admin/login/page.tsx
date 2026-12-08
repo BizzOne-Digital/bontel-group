@@ -12,7 +12,7 @@ export default function AdminLoginPage() {
         <LogoMark className="h-12 w-12" />
         <h1 className="mt-4 text-2xl font-extrabold">Admin Portal</h1>
         <p className="mt-1 text-sm text-muted">FindYourParts by Bontel Group</p>
-        <div className="mt-6"><LoginForm admin /></div>
+        <div className="mt-6"><LoginForm /></div>
       </div>
     </div>
   );

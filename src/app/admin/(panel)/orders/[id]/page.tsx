@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminHeader, Panel } from "@/components/admin/ui";
 import { OrderEditor } from "@/components/admin/OrderEditor";
-import { StatusBadge } from "@/app/(storefront)/account/AccountShell";
+import { StatusBadge } from "@/components/shared/StatusBadge";
 import { getAdminOrder } from "@/services/admin";
 import { formatDate, formatMoney } from "@/utils";
 

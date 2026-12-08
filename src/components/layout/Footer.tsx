@@ -14,8 +14,6 @@ const quick = [
   { href: "/contact", label: "Contact" },
 ];
 const support = [
-  { href: "/account", label: "My Account" },
-  { href: "/account/orders", label: "My Orders" },
   { href: "/faq", label: "FAQ" },
   { href: "/shipping-returns", label: "Shipping & Returns" },
   { href: "/privacy-policy", label: "Privacy Policy" },

@@ -56,7 +56,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/checkout/suc
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link href="/shop" className="btn-primary">Continue Shopping</Link>
-        <Link href="/account/orders" className="btn-outline">My Orders</Link>
+        <Link href="/contact" className="btn-outline">Questions? Contact Us</Link>
       </div>
     </div>
   );

@@ -6,8 +6,6 @@ import { Loader2 } from "lucide-react";
 import {
   adminLoginAction,
   forgotPasswordAction,
-  loginAction,
-  registerAction,
   resetPasswordAction,
 } from "@/lib/auth/actions";
 import type { ActionResult } from "@/types";
@@ -77,18 +75,16 @@ export function Input({
   );
 }
 
-export function LoginForm({ next, admin = false }: { next?: string; admin?: boolean }) {
+/** Admin team login. Customers check out as guests and have no accounts. */
+export function LoginForm({ next }: { next?: string }) {
   return (
     <FormShell
-      action={admin ? adminLoginAction : loginAction}
+      action={adminLoginAction}
       submit="Log In"
       footer={
-        !admin && (
-          <div className="flex justify-between text-sm">
-            <Link href="/forgot-password" className="text-brand hover:underline">Forgot password?</Link>
-            <Link href={`/register${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-brand hover:underline">Create account</Link>
-          </div>
-        )
+        <p className="text-center text-sm">
+          <Link href="/forgot-password" className="text-brand hover:underline">Forgot password?</Link>
+        </p>
       }
     >
       {(e) => (
@@ -102,32 +98,9 @@ export function LoginForm({ next, admin = false }: { next?: string; admin?: bool
   );
 }
 
-export function RegisterForm({ next }: { next?: string }) {
-  return (
-    <FormShell
-      action={registerAction}
-      submit="Create Account"
-      footer={
-        <p className="text-center text-sm text-muted">
-          Already have an account? <Link href="/login" className="font-semibold text-brand hover:underline">Log in</Link>
-        </p>
-      }
-    >
-      {(e) => (
-        <>
-          <input type="hidden" name="next" value={next ?? ""} />
-          <Input name="name" label="Full name" autoComplete="name" errors={e.name} />
-          <Input name="email" label="Email" type="email" autoComplete="email" errors={e.email} />
-          <Input name="password" label="Password (10+ characters, letters and numbers)" type="password" autoComplete="new-password" errors={e.password} />
-        </>
-      )}
-    </FormShell>
-  );
-}
-
 export function ForgotForm() {
   return (
-    <FormShell action={forgotPasswordAction} submit="Send Reset Link">
+    <FormShell action={forgotPasswordAction} submit="Send Reset Link" footer={<p className="text-center text-sm"><Link href="/admin/login" className="text-brand hover:underline">Back to admin login</Link></p>}>
       {(e) => <Input name="email" label="Email" type="email" autoComplete="email" errors={e.email} />}
     </FormShell>
   );
@@ -138,7 +111,7 @@ export function ResetForm({ token }: { token: string }) {
     <FormShell
       action={resetPasswordAction}
       submit="Update Password"
-      footer={<p className="text-center text-sm"><Link href="/login" className="text-brand hover:underline">Back to login</Link></p>}
+      footer={<p className="text-center text-sm"><Link href="/admin/login" className="text-brand hover:underline">Back to admin login</Link></p>}
     >
       {(e) => (
         <>

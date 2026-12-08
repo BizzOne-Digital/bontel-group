@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AdminHeader, Panel, StatCard, Empty, th, td } from "@/components/admin/ui";
-import { StatusBadge } from "@/app/(storefront)/account/AccountShell";
+import { StatusBadge } from "@/components/shared/StatusBadge";
 import { getDashboardStats } from "@/services/admin";
 import { isStripeConfigured, isStripeTestMode } from "@/lib/payments/stripe";
 import { isEmailConfigured } from "@/lib/email";

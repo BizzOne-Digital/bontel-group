@@ -53,42 +53,13 @@ async function verifyLogin(formData: FormData, role: "customer" | "admin"): Prom
     console.error("[login]", err);
     return { ok: false, error: "Login is temporarily unavailable. Please try again shortly." };
   }
-  return { ok: true, data: { next: safeNext(formData.get("next"), role === "admin" ? "/admin" : "/account") } };
-}
-
-export async function loginAction(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
-  const res = await verifyLogin(formData, "customer");
-  if (!res.ok) return res;
-  redirect(res.data!.next);
+  return { ok: true, data: { next: safeNext(formData.get("next"), "/admin") } };
 }
 
 export async function adminLoginAction(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
   const res = await verifyLogin(formData, "admin");
   if (!res.ok) return res;
   redirect(res.data!.next.startsWith("/admin") ? res.data!.next : "/admin");
-}
-
-export async function registerAction(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
-  const parsed = registerSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return { ok: false, error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
-  const { name, email, password } = parsed.data;
-  try {
-    const ip = await getClientIp();
-    if (!(await rateLimit(`register:${ip}`, 5, 3600))) return { ok: false, error: "Too many sign-ups from this connection. Try again later." };
-    await connectDB();
-    if (await User.exists({ email })) return { ok: false, error: "An account with this email already exists.", fieldErrors: { email: ["Already registered — try logging in."] } };
-    const user = await User.create({ name, email, passwordHash: await bcrypt.hash(password, 12), role: "customer" });
-    await createSession(String(user._id), "customer");
-  } catch (err) {
-    console.error("[register]", err);
-    return { ok: false, error: "Registration is temporarily unavailable." };
-  }
-  redirect(safeNext(formData.get("next"), "/account"));
-}
-
-export async function logoutAction() {
-  await destroySession();
-  redirect("/");
 }
 
 export async function adminLogoutAction() {
@@ -106,7 +77,8 @@ export async function forgotPasswordAction(_prev: ActionResult | null, formData:
     const ip = await getClientIp();
     if (!(await rateLimit(`forgot:${ip}`, 5, 3600))) return generic;
     await connectDB();
-    const user = await User.findOne({ email: email.data, active: true });
+    // Accounts exist for the admin team only.
+    const user = await User.findOne({ email: email.data, active: true, role: "admin" });
     if (user) {
       const token = randomToken(32);
       await User.updateOne(
@@ -143,5 +115,5 @@ export async function resetPasswordAction(_prev: ActionResult | null, formData: 
     console.error("[reset]", err);
     return { ok: false, error: "Password reset is temporarily unavailable." };
   }
-  return { ok: true, message: "Your password has been updated. You can now log in." };
+  return { ok: true, message: "Your password has been updated. You can now log in at /admin/login." };
 }

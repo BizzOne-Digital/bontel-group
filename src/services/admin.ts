@@ -5,7 +5,6 @@ import { requireAdmin } from "@/lib/auth/session";
 import { Product, type ProductDoc } from "@/models/Product";
 import { Category } from "@/models/Category";
 import { Order, type OrderDoc } from "@/models/Order";
-import { User } from "@/models/User";
 import { AuditLog, ContactMessage } from "@/models/Content";
 import { escapeRegex } from "@/utils";
 import type { ProductDTO } from "@/types";
@@ -130,37 +129,6 @@ export async function getAdminOrder(id: string) {
   await connectDB();
   const o = await Order.findById(id).populate("customer", "name email").lean();
   return o ? toPlain<OrderDTO & { customer?: { name: string; email: string } }>(o) : null;
-}
-
-export async function listCustomers(q?: string, page = 1) {
-  await requireAdmin();
-  await connectDB();
-  const f: Filter = { role: "customer" };
-  if (q) {
-    const rx = new RegExp(escapeRegex(q.slice(0, 80)), "i");
-    f.$or = [{ name: rx }, { email: rx }];
-  }
-  const limit = 25;
-  const [users, total] = await Promise.all([
-    User.find(f).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).select("name email phone active createdAt lastLoginAt").lean(),
-    User.countDocuments(f),
-  ]);
-  const ids = users.map((u) => u._id);
-  const stats = await Order.aggregate<{ _id: Types.ObjectId; orders: number; spent: number }>([
-    { $match: { customer: { $in: ids }, paymentStatus: { $in: ["paid", "partially_refunded"] } } },
-    { $group: { _id: "$customer", orders: { $sum: 1 }, spent: { $sum: { $subtract: ["$totalCents", "$refundedCents"] } } } },
-  ]);
-  const byId = new Map(stats.map((s) => [String(s._id), s]));
-  return {
-    items: toPlain<{ _id: string; name: string; email: string; phone?: string; active: boolean; createdAt: string; lastLoginAt?: string }[]>(users).map((u) => ({
-      ...u,
-      orders: byId.get(u._id)?.orders ?? 0,
-      spentCents: byId.get(u._id)?.spent ?? 0,
-    })),
-    total,
-    page,
-    pages: Math.max(1, Math.ceil(total / limit)),
-  };
 }
 
 export async function listAuditLog(page = 1) {

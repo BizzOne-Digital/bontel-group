@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AdminHeader, AdminPagination, Empty, th, td } from "@/components/admin/ui";
-import { StatusBadge } from "@/app/(storefront)/account/AccountShell";
+import { StatusBadge } from "@/components/shared/StatusBadge";
 import { listAdminOrders } from "@/services/admin";
 import { formatDate, formatMoney } from "@/utils";
 

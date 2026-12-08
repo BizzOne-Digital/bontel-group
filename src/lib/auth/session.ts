@@ -76,12 +76,6 @@ export async function requireAdmin(): Promise<SessionUser> {
   return user;
 }
 
-export async function requireCustomer(next = "/account"): Promise<SessionUser> {
-  const user = await getCurrentUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent(next)}`);
-  return user;
-}
-
 /** For route handlers: returns the admin or null (caller responds 401/403). */
 export async function getAdminOrNull() {
   const user = await getCurrentUser();

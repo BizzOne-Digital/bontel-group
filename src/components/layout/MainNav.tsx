@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, Search, ShoppingCart, User, X } from "lucide-react";
+import { ChevronDown, Menu, Search, ShoppingCart, X } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { SearchBox } from "@/components/shared/SearchBox";
 import { cartCount, useCart } from "@/store/cart";
@@ -163,13 +163,6 @@ export function MainNav({ nav, categories, logoUrl, tagline }: Props) {
             <IconButton label="Search" onClick={() => setSearchOpen(true)}>
               <Search className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.9} />
             </IconButton>
-            <Link
-              href="/account"
-              aria-label="My account"
-              className="hidden h-11 w-11 items-center justify-center rounded-full text-navy-950 hover:text-brand sm:flex"
-            >
-              <User className="h-7 w-7" strokeWidth={1.9} />
-            </Link>
             <IconButton label={`Cart, ${count} items`} onClick={() => setCartOpen(true)}>
               <span className="relative">
                 <ShoppingCart className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.9} />
@@ -302,8 +295,8 @@ export function MainNav({ nav, categories, logoUrl, tagline }: Props) {
                 </ul>
               </nav>
               <div className="border-t border-line p-4">
-                <Link href="/account" className="btn-dark w-full">
-                  <User className="h-5 w-5" /> My Account
+                <Link href="/shop" onClick={() => setDrawer(false)} className="btn-dark w-full">
+                  <ShoppingCart className="h-5 w-5" /> Shop All Parts
                 </Link>
               </div>
             </motion.aside>
