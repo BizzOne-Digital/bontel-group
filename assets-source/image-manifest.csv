@@ -1,0 +1,52 @@
+File,Final width,Final height,Source width (where available),Source height (where available),Notes
+01-homepage/hero-desktop.webp,2400,1200,2400,1200,Generated concept image
+01-homepage/hero-mobile.webp,1080,1600,1080,1600,Generated concept image
+01-homepage/warehouse-about-concept.webp,1400,1100,1400,1100,"Illustrative warehouse/team concept, not actual staff"
+02-categories/engine-parts.webp,800,800,800,800,Generated concept image
+02-categories/brake-system.webp,800,800,800,800,Generated concept image
+02-categories/suspension.webp,800,800,800,800,Generated concept image
+02-categories/electrical.webp,800,800,800,800,Extracted from a collage; enlarged
+02-categories/filters.webp,800,800,800,800,Extracted from a collage; enlarged
+02-categories/body-parts.webp,800,800,800,800,Extracted from a collage; enlarged
+02-categories/accessories.webp,800,800,800,800,Extracted from a collage; enlarged
+02-categories/tires-wheels-placeholder.webp,800,800,133,113,Low-resolution crop from website mockup; replace with a full-resolution tire photograph
+03-page-banners/about-banner.webp,1920,800,505,329,"Collage tile, enlarged; illustrative scene only"
+03-page-banners/services-banner-illustrative.webp,1920,800,504,329,"Collage tile, enlarged; illustrative scene only"
+03-page-banners/contact-banner.webp,1920,800,509,329,"Collage tile, enlarged; illustrative scene only"
+04-services/automotive-parts-sale.webp,1200,900,505,340,"Collage tile, enlarged; illustrative scene only"
+05-gallery/warehouse-engine-inventory-concept.webp,1600,1200,504,340,"Collage tile, enlarged; illustrative scene only"
+05-gallery/boxed-headlight-returns-concept.webp,1600,1200,509,340,"Collage tile, enlarged; illustrative scene only"
+05-gallery/automotive-components-flat-lay.webp,1600,1200,505,337,"Collage tile, enlarged; illustrative scene only"
+05-gallery/car-parts-and-packages.webp,1600,1200,504,337,"Collage tile, enlarged; illustrative scene only"
+05-gallery/shipping-warehouse-concept.webp,1600,1200,509,337,"Collage tile, enlarged; illustrative scene only"
+05-gallery/warehouse-worker-scanning-concept.webp,1600,1200,759,506,"Collage tile, enlarged; illustrative scene only"
+03-page-banners/shop-banner.webp,1920,800,759,506,"Collage tile, enlarged; illustrative scene only"
+05-gallery/returned-parts-box-concept.webp,1600,1200,759,504,"Collage tile, enlarged; illustrative scene only"
+05-gallery/parts-shelving-concept.webp,1600,1200,759,504,"Collage tile, enlarged; illustrative scene only"
+06-demo-products-not-real-inventory/alternator-sample.webp,1200,1200,504,250,"Collage crop, enlarged; generated sample, not a photograph of actual inventory"
+06-demo-products-not-real-inventory/led-headlight-sample.webp,1200,1200,504,250,"Collage crop, enlarged; generated sample, not a photograph of actual inventory"
+06-demo-products-not-real-inventory/red-coilover-sample.webp,1200,1200,505,250,"Collage crop, enlarged; generated sample, not a photograph of actual inventory"
+06-demo-products-not-real-inventory/brake-kit-sample.webp,1200,1200,504,248,"Collage crop, enlarged; generated sample, not a photograph of actual inventory"
+06-demo-products-not-real-inventory/car-battery-sample.webp,1200,1200,504,248,"Collage crop, enlarged; generated sample, not a photograph of actual inventory"
+06-demo-products-not-real-inventory/air-filter-sample.webp,1200,1200,505,248,"Collage crop, enlarged; generated sample, not a photograph of actual inventory"
+03-page-banners/about-banner-alternate.webp,1920,800,504,247,"Collage tile, enlarged; illustrative scene only"
+03-page-banners/services-banner-alternate-illustrative.webp,1920,800,504,247,"Collage tile, enlarged; illustrative scene only"
+03-page-banners/contact-banner-alternate.webp,1920,800,505,247,"Collage tile, enlarged; illustrative scene only"
+05-gallery/assorted-auto-parts-display.webp,1600,1200,504,246,"Collage tile, enlarged; illustrative scene only"
+05-gallery/vehicles-indoor-display-concept.webp,1600,1200,504,246,"Collage tile, enlarged; illustrative scene only"
+05-gallery/engine-bay-detail.webp,1600,1200,505,246,"Collage tile, enlarged; illustrative scene only"
+07-alternates/hero-desktop-warehouse.webp,2400,1200,1774,887,Alternate generated concept; not actual inventory or staff
+07-alternates/hero-desktop-sedan.webp,2400,1200,1774,887,Alternate generated concept; not actual inventory or staff
+07-alternates/hero-desktop-blue-light.webp,2400,1200,1774,887,Alternate generated concept; not actual inventory or staff
+07-alternates/hero-mobile-extra-space.webp,1080,1600,1003,1568,Alternate generated concept; not actual inventory or staff
+07-alternates/warehouse-team-five-concept.webp,1400,1100,1415,1112,Alternate generated concept; not actual inventory or staff
+07-alternates/engine-parts-version-a.webp,800,800,1254,1254,Alternate generated concept; not actual inventory or staff
+07-alternates/brake-system-version-b.webp,800,800,1254,1254,Alternate generated concept; not actual inventory or staff
+07-alternates/suspension-red-springs.webp,800,800,1254,1254,Alternate generated concept; not actual inventory or staff
+07-alternates/hero-desktop-collage.webp,2400,1200,822,481,Extracted collage tile; enlarged
+07-alternates/hero-mobile-collage.webp,1080,1600,239,481,Extracted collage tile; enlarged
+07-alternates/warehouse-worker-collage.webp,1400,1100,331,481,Extracted collage tile; enlarged
+07-alternates/engine-parts-collage.webp,800,800,249,481,Extracted collage tile; enlarged
+07-alternates/brake-system-collage.webp,800,800,249,451,Extracted collage tile; enlarged
+07-alternates/suspension-collage.webp,800,800,256,451,Extracted collage tile; enlarged
+08-design-reference/homepage-design-reference.png,1672,941,1672,941,Design mockup only; not a hero background

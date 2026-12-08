@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FindYourParts — Bontel Group
 
-## Getting Started
+FindYourParts is an automotive parts marketplace. It is built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4, MongoDB (Mongoose) and Stripe Checkout.
 
-First, run the development server:
+## 1. Requirements
+
+- Node.js 20.9 or newer
+- A MongoDB database, either MongoDB Atlas or self-hosted
+- A Stripe account, for payments
+- An SMTP mailbox, for order, contact and password-reset emails
+
+## 2. Install
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values (see section 3)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Never commit `.env.local`, because it is git-ignored. Only `.env.example` belongs in git.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 3. Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Purpose |
+|---|---|---|
+| `MONGODB_URI` | Yes | MongoDB connection string |
+| `AUTH_SECRET` | Yes | Long random string used to sign tokens. Generate it with `openssl rand -base64 48` |
+| `AUTH_URL` / `NEXT_PUBLIC_SITE_URL` | Yes | Public site URL, e.g. `https://findyourparts.com` |
+| `STRIPE_SECRET_KEY` | Yes, for checkout | Stripe secret key (server only) |
+| `STRIPE_WEBHOOK_SECRET` | Yes, for checkout | Signing secret of the webhook endpoint |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Optional | Publishable key |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE` | Yes, for email | SMTP transport |
+| `FROM_EMAIL` | Yes, for email | Sender address |
+| `CONTACT_EMAIL` | Yes, for email | Inbox for contact-form notifications |
+| `CRON_SECRET` | Yes in production | Protects `/api/cron/release-reservations` |
+| `SHOW_DEMO_PRODUCTS` | No | `true` only on staging, to show seeded demo products |
 
-## Learn More
+Only the `NEXT_PUBLIC_*` values reach the browser.
 
-To learn more about Next.js, take a look at the following resources:
+## 4. Database setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a MongoDB Atlas cluster and a database user. Allow network access from your host (on Vercel, `0.0.0.0/0` or the Atlas Vercel integration).
+2. Put the connection string in `MONGODB_URI`.
+3. Seed the base content: settings, homepage sections, the 8 categories and draft legal pages.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run seed             # base content only
+npm run seed -- --demo   # adds clearly-labelled demo products, for staging only
+```
 
-## Deploy on Vercel
+## 5. Create the first admin
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+No admin credentials are hardcoded. Run:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run create-admin -- --email owner@yourdomain.com --name "Owner Name"
+```
+
+The script prompts for the password with hidden input. You can supply it through the `ADMIN_PASSWORD` environment variable instead. To sign in, open `/admin/login`.
+
+## 6. Run locally
+
+```bash
+npm run dev        # http://localhost:3000
+npm run lint
+npm run typecheck
+npm test           # 44 unit and integration tests (in-memory MongoDB)
+npm run build && npm start
+```
+
+## 7. Stripe setup
+
+1. In the Stripe Dashboard, open **Developers → Webhooks → Add endpoint** and enter:
+   `https://YOUR_DOMAIN/api/webhooks/stripe`
+2. Select these events:
+   - `checkout.session.completed`
+   - `checkout.session.async_payment_succeeded`
+   - `checkout.session.async_payment_failed`
+   - `checkout.session.expired`
+   - `charge.refunded`
+3. Copy the signing secret into `STRIPE_WEBHOOK_SECRET`.
+4. For local testing:
+   ```bash
+   stripe listen --forward-to localhost:3000/api/webhooks/stripe
+   ```
+
+The webhook is the only thing that marks an order as paid. The success page never marks an order as paid. Stock is reserved when checkout starts and released when the session expires. As a safety net, the daily cron releases any stale reservations.
+
+## 8. Email (SMTP)
+
+Use any SMTP provider, such as Google Workspace, Microsoft 365, Postmark, SES or Brevo. If SMTP is not configured, sending is skipped and a warning is logged, so the site keeps working.
+
+## 9. Deploy to Vercel
+
+1. Push the repository to GitHub and import it in Vercel. The framework preset is Next.js.
+2. Add every variable from section 3 under **Production** and **Preview**.
+3. `vercel.json` registers a daily cron for `/api/cron/release-reservations`. Vercel sends `CRON_SECRET` automatically.
+4. Deploy. Then update the Stripe webhook URL to point at the production domain.
+
+## 10. Custom domain
+
+1. In Vercel, go to **Project → Settings → Domains** and add `findyourparts.com` and `www.findyourparts.com`.
+2. At the DNS provider, add the records Vercel shows (an A record for the apex, a CNAME for `www`).
+3. Update `AUTH_URL`, `NEXT_PUBLIC_SITE_URL` and the Stripe webhook URL, then redeploy.
+
+## 11. Admin portal
+
+The admin portal lives at `/admin`. From there the team manages:
+
+- Products: CSV import and export, and stock adjustments
+- Categories and orders: status, tracking and refund notes
+- Homepage sections, pages, services, testimonials and FAQs
+- Settings, contact messages and the media library
+
+Images are stored in MongoDB in 2 MB chunks. Uploads are type-checked by their file signature and served with long cache headers.
+
+## 12. Content still needed before launch
+
+- Approved Privacy Policy, Terms, and Shipping & Returns text. These pages are seeded as drafts and marked "pending approval".
+- Real product photography and a hero image. Every image slot can be replaced from the admin portal.
+- Approved brand or partner logos. None are included.
+- Real testimonials. None are seeded, so no reviews or ratings are invented.
