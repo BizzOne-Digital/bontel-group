@@ -70,8 +70,8 @@ export default async function HomePage() {
     legalName: "Bontel Group",
     url: siteUrl(),
     logo: `${siteUrl()}/images/logo/logo.svg`,
-    email: settings.contact.email,
-    telephone: settings.contact.phone,
+    ...(settings.contact.email && { email: settings.contact.email }),
+    ...(settings.contact.phone && { telephone: settings.contact.phone }),
   };
 
   return (

@@ -263,14 +263,20 @@ export function ContactCta({ content, contact }: { content: C; contact: SiteSett
               <Link href="/contact" className="btn-primary px-7">
                 Contact Us <ArrowRight className="h-4 w-4" />
               </Link>
-              <div className="flex flex-wrap gap-4 text-sm text-white/80">
-                <a href={`tel:${tel}`} className="inline-flex min-h-11 items-center gap-2 hover:text-white">
-                  <Phone className="h-4 w-4" /> {contact.phone}
-                </a>
-                <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center gap-2 hover:text-white">
-                  <Mail className="h-4 w-4" /> {contact.email}
-                </a>
-              </div>
+              {(contact.phone || contact.email) && (
+                <div className="flex flex-wrap gap-4 text-sm text-white/80">
+                  {contact.phone && (
+                    <a href={`tel:${tel}`} className="inline-flex min-h-11 items-center gap-2 hover:text-white">
+                      <Phone className="h-4 w-4" /> {contact.phone}
+                    </a>
+                  )}
+                  {contact.email && (
+                    <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center gap-2 hover:text-white">
+                      <Mail className="h-4 w-4" /> {contact.email}
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>

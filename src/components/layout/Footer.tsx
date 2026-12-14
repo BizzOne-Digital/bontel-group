@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Globe, Mail, Phone } from "lucide-react";
+import { Globe, Mail, MessageSquare, Phone } from "lucide-react";
 import { getSettings } from "@/services/content";
 import { Logo } from "@/components/shared/Logo";
 import { BackToTop } from "./BackToTop";
@@ -61,15 +61,24 @@ export async function Footer() {
         <div>
           <h2 className="mb-5 text-lg font-extrabold">Contact</h2>
           <ul className="space-y-4 text-[15px] text-white/75">
+            {s.contact.email && (
+              <li>
+                <a href={`mailto:${s.contact.email}`} className="flex items-center gap-3 hover:text-white">
+                  <Mail className="h-5 w-5 text-brand-bright" aria-hidden="true" /> {s.contact.email}
+                </a>
+              </li>
+            )}
+            {s.contact.phone && (
+              <li>
+                <a href={`tel:${tel}`} className="flex items-center gap-3 hover:text-white">
+                  <Phone className="h-5 w-5 text-brand-bright" aria-hidden="true" /> {s.contact.phone}
+                </a>
+              </li>
+            )}
             <li>
-              <a href={`mailto:${s.contact.email}`} className="flex items-center gap-3 hover:text-white">
-                <Mail className="h-5 w-5 text-brand-bright" aria-hidden="true" /> {s.contact.email}
-              </a>
-            </li>
-            <li>
-              <a href={`tel:${tel}`} className="flex items-center gap-3 hover:text-white">
-                <Phone className="h-5 w-5 text-brand-bright" aria-hidden="true" /> {s.contact.phone}
-              </a>
+              <Link href="/contact" className="flex items-center gap-3 hover:text-white">
+                <MessageSquare className="h-5 w-5 text-brand-bright" aria-hidden="true" /> Send us a message
+              </Link>
             </li>
             <li>
               <a href={`https://${s.contact.website}`} className="flex items-center gap-3 hover:text-white">

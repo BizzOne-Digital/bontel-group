@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     question: "How can I ask about a specific part?",
-    answer: "Send us the part name or manufacturer part number through the contact page, by email at info@bontel.ca or by phone at 647-873-0574.",
+    answer: "Send us the part name or manufacturer part number using the form on our Contact page.",
   },
 ];
 

@@ -63,8 +63,9 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   },
   contact: {
     businessName: "Bontel Group — FindYourParts",
-    email: "info@bontel.ca",
-    phone: "647-873-0574",
+    // Left empty at the client's request: phone and email are hidden site-wide. Set them in Admin → Settings to show them.
+    email: "",
+    phone: "",
     website: "findyourpart.ca",
   },
   footer: {
