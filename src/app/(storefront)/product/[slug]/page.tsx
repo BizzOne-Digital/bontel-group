@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AlertTriangle, ChevronRight } from "lucide-react";
 import { getProductBySlug, getRelatedProducts } from "@/services/catalog";
-import { getPublishedPage } from "@/services/content";
+import { getPublishedPage, getSettings } from "@/services/content";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { PurchasePanel } from "@/components/product/PurchasePanel";
 import { ProductGrid } from "@/components/home/Sections";
@@ -36,10 +36,12 @@ async function ProductContent({ params }: { params: PageProps<"/product/[slug]">
   const { slug } = await params;
   const p = await getProductBySlug(slug);
   if (!p) notFound();
-  const [related, shippingPage] = await Promise.all([
+  const [related, shippingPage, settings] = await Promise.all([
     getRelatedProducts(p._id, p.category?._id),
     getPublishedPage("shipping-returns"),
+    getSettings(),
   ]);
+  const shippingMethods = settings.commerce.shippingMethods;
   const images = [p.image, ...(p.gallery ?? [])].filter((x): x is string => Boolean(x));
   const inStock = p.stock > 0;
 
@@ -158,6 +160,19 @@ async function ProductContent({ params }: { params: PageProps<"/product/[slug]">
                 {p.weightKg ? <div><dt className="inline font-semibold">Weight: </dt><dd className="inline">{p.weightKg} kg</dd></div> : null}
                 {p.dimensions && <div><dt className="inline font-semibold">Dimensions: </dt><dd className="inline">{p.dimensions}</dd></div>}
               </dl>
+            </Block>
+          )}
+          {shippingMethods.length > 0 && (
+            <Block title="Shipping Options">
+              <ul className="space-y-1.5 text-[15px]">
+                {shippingMethods.map((m) => (
+                  <li key={m.id} className="flex justify-between gap-4">
+                    <span>{m.label}</span>
+                    <span className="font-semibold">{m.priceCents === 0 ? "Free" : formatMoney(m.priceCents, p.currency)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm text-muted">Choose your option at checkout.</p>
             </Block>
           )}
           {shippingPage && (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Globe, Mail, MessageSquare, Phone } from "lucide-react";
+import { Globe, Mail, MessageSquare, Phone, Truck } from "lucide-react";
 import { getSettings } from "@/services/content";
 import { Logo } from "@/components/shared/Logo";
 import { BackToTop } from "./BackToTop";
@@ -93,7 +93,13 @@ export async function Footer() {
           <p>
             © <CurrentYear /> FindYourParts by Bontel Group. All rights reserved.
           </p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {s.commerce.shippingMethods.length > 0 && (
+              <Link href="/shipping-returns" className="inline-flex items-center gap-2 hover:text-white">
+                <Truck className="h-4 w-4 text-brand-bright" aria-hidden="true" />
+                Shipping: {s.commerce.shippingMethods.map((m) => m.label).join(" · ")}
+              </Link>
+            )}
             {s.commerce.paymentMethodsShown.length > 0 && (
               <ul className="flex gap-2" aria-label="Accepted payment methods">
                 {s.commerce.paymentMethodsShown.map((p) => (
